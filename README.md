@@ -6,7 +6,7 @@
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Champion%20Model-EB5424.svg)](https://xgboost.readthedocs.io/)
 [![Optuna](https://img.shields.io/badge/Optuna-Hyperparameter%20Tuning-4172B8.svg)](https://optuna.org/)
-[![Status](https://img.shields.io/badge/Status-Ongoing%20%2F%20In%20Active%20Development-orange.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Completed-brightgreen.svg)](#)
 
 ---
 
@@ -16,7 +16,7 @@ Customer churn poses a significant challenge in customer retention and lifetime 
 
 The project transitions from exploratory multi-table relational analysis and experimental hypothesis testing to Bayesian hyperparameter tuning, model ensembling, MLflow experiment tracking, and production-ready inference pipeline serialization.
 
-> **Project Status:** Ongoing / Active Development — Model development and experimental benchmarking are complete; modular `src/` pipeline, FastAPI serving, and deployment layers are under active implementation.
+> **Project Status:** Completed — End-to-end pipeline, experimental benchmarking, modular `src/` modules, DVC pipeline orchestration, FastAPI backend, Streamlit frontend, and Dockerized deployment on Render are fully implemented.
 
 ---
 
@@ -64,7 +64,7 @@ Churn-modelling/
 │   ├── knn_imputer.joblib          # Fitted KNN Imputer for missing features
 │   └── resampler.joblib            # Trained RandomUnderSampler configuration
 │
-├── src/                            # Modular production pipeline code (In Progress)
+├── src/                            # Modular production pipeline code
 │   ├── data/                       # Ingestion & cleaning modules
 │   ├── features/                   # Preprocessing & transformation pipelines
 │   ├── models/                     # Train, evaluation & registry scripts
@@ -75,10 +75,11 @@ Churn-modelling/
 │   └── promote_model_to_prod.py    # DagsHub / MLflow registry promotion logic
 │
 ├── deploy/                         # Deployment configs and automation
-├── app.py                          # FastAPI inference service endpoint (In Progress)
+├── app.py                          # FastAPI inference service endpoint
 ├── Dockerfile                      # Container definition for reproducible serving
-├── appspec.yml                     # AWS CodeDeploy deployment specification
-├── requirements.txt                # Project dependencies
+├── render.yaml                     # Render deployment blueprint configuration
+├── requirements-serving.txt        # Serving dependencies
+├── requirements.txt                # Full project dependencies
 └── README.md                       # Project documentation
 ```
 
@@ -181,10 +182,10 @@ Execute the notebooks in sequence from `notebooks/Data_overview.ipynb` to `noteb
 - [x] Class imbalance treatment evaluation & recall maximization
 - [x] Multi-algorithm baseline comparison and Optuna hyperparameter tuning
 - [x] Final model pipeline creation and artifact persistence
-- [ ] Refactoring notebook workflows into modular `src/` modules (`train.py`, `data_cleaning.py`)
-- [ ] DVC data and pipeline stage orchestration (`dvc.yaml`)
-- [ ] REST API development via FastAPI (`app.py`) for real-time and batch predictions
-- [ ] Containerized deployment with Docker and automated CI/CD pipeline via AWS CodeDeploy
+- [x] Refactoring notebook workflows into modular `src/` modules (`train.py`, `data_cleaning.py`)
+- [x] DVC data and pipeline stage orchestration (`dvc.yaml`)
+- [x] REST API development via FastAPI (`app.py`) for real-time and batch predictions
+- [x] Containerized deployment with Docker on Render
 
 ---
 
