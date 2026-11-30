@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: churn-prediction-app
+    runtime: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: MODEL_DIR
+        value: /app/models
+      - key: API_URL
+        value: http://localhost:8000
+      - key: CHURN_THRESHOLD
+        value: "0.5"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
